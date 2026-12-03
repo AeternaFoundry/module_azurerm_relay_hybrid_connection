@@ -52,6 +52,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.relay_hybrid_connections : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.relay_hybrid_connections : (
         length(v.relay_namespace_name) > 0
       )
     ])
@@ -65,6 +73,5 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
