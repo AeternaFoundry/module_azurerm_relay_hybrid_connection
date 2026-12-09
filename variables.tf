@@ -8,6 +8,11 @@ Required:
 Optional:
     - requires_client_authorization
     - user_metadata
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -16,6 +21,12 @@ EOT
     resource_group_name           = string
     requires_client_authorization = optional(bool)
     user_metadata                 = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
